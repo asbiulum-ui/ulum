@@ -7,6 +7,6 @@
 </head>
 <body>
     <h2>HABIL</h2>
-    <p>apakah ini masuk - dari laptop Gabriel</p>
+    <p>dari laptop Gabriel</p>
 </body>
 </html>
