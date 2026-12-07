@@ -1,0 +1,28 @@
+<?php
+include '../koneksi.php';
+$hasil = mysqli_query($koneksi, "SELECT * FROM poli");
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Poli</title>
+</head>
+<body>
+    <h2>Daftar Poli</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>No</th>
+            <th>ID</th>
+            <th>Nama Poli</th>
+        </tr>
+        <?php $no = 1; while ($row = mysqli_fetch_assoc($hasil)) { ?>
+        <tr>
+            <td><?= $no++ ?></td>
+            <td><?= $row['id_poli'] ?></td>
+            <td><?= htmlspecialchars($row['nama_poli']) ?></td>
+        </tr>
+        <?php } ?>
+    </table>
+</body>
+</html>
