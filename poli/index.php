@@ -10,6 +10,8 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM poli");
 </head>
 <body>
     <h2>Daftar Poli</h2>
+    <a href="tambah.php">+ Tambah Poli</a>
+    <br><br>
     <table border="1" cellpadding="6">
         <tr>
             <th>No</th>
