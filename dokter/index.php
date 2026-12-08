@@ -23,8 +23,9 @@ $hasil = mysqli_query($koneksi, "
             <th>No</th>
             <th>Nama Dokter</th>
             <th>No SIP</th>
-            <th>No HP</th>
-            <th>Poli</th>
+                        <th>Poli</th>
+            <th>Aksi</th>
+        </tr>
         </tr>
         <?php $no = 1; while ($row = mysqli_fetch_assoc($hasil)) { ?>
         <tr>
@@ -33,6 +34,10 @@ $hasil = mysqli_query($koneksi, "
             <td><?= htmlspecialchars($row['no_sip']) ?></td>
             <td><?= htmlspecialchars($row['no_hp']) ?></td>
             <td><?= htmlspecialchars($row['nama_poli']) ?></td>
+                        <td>
+                <a href="ubah.php?id=<?= $row['id_dokter'] ?>">Ubah</a> |
+                <a href="hapus.php?id=<?= $row['id_dokter'] ?>" onclick="return confirm('Yakin hapus dokter ini?')">Hapus</a>
+            </td>
         </tr>
         <?php } ?>
     </table>
