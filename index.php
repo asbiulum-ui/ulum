@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sistem Informasi Manajemen Klinik</title>
 </head>
 <body>
-    <h2>HABIL</h2>
-    <p>dari laptop Gabriel</p>
+    <?php include 'menu.php'; ?>
+    <h1>Sistem Informasi Manajemen Klinik</h1>
+    <p>Selamat datang. Pilih menu di atas untuk mengelola data.</p>
 </body>
 </html>

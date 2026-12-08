@@ -15,15 +15,17 @@ $hasil = mysqli_query($koneksi, "
     <title>Daftar Dokter</title>
 </head>
 <body>
+    <?php include '../menu.php'; ?>
     <h2>Daftar Dokter</h2>
     <a href="tambah.php">+ Tambah Dokter</a>
     <br><br>
     <table border="1" cellpadding="6">
-        <tr>
+            <tr>
             <th>No</th>
             <th>Nama Dokter</th>
             <th>No SIP</th>
-                        <th>Poli</th>
+            <th>No HP</th>
+            <th>Poli</th>
             <th>Aksi</th>
         </tr>
         </tr>
