@@ -1,16 +1,21 @@
 <?php
-include '../koneksi.php';
+// dokter/hapus.php - menghapus data dokter (hanya menerima kiriman POST)
+require_once '../koneksi.php';
 
-$id = (int) $_GET['id'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = (int) ($_POST['id'] ?? 0);
 
-$stmt = mysqli_prepare($koneksi, "DELETE FROM dokter WHERE id_dokter = ?");
-mysqli_stmt_bind_param($stmt, "i", $id);
+    $stmt = mysqli_prepare($koneksi, "DELETE FROM dokter WHERE id_dokter = ?");
+    mysqli_stmt_bind_param($stmt, 'i', $id);
 
-try {
-    mysqli_stmt_execute($stmt);
-} catch (mysqli_sql_exception $e) {
-    die("Dokter tidak bisa dihapus karena masih punya jadwal praktik. <a href='index.php'>Kembali</a>");
+    try {
+        mysqli_stmt_execute($stmt);
+        flash('sukses', 'Data dokter berhasil dihapus.');
+    } catch (mysqli_sql_exception $e) {
+        // Biasanya karena data masih dipakai tabel lain (FOREIGN KEY)
+        flash('gagal', pesan_error($e));
+    }
 }
 
-header("Location: index.php");
+header('Location: index.php');
 exit;
